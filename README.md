@@ -64,7 +64,6 @@ flowchart LR
 | %Q0.0 | K_Main | Main contactor |
 | %Q0.1 | K_Star | Star contactor |
 | %Q0.2 | K_Delta | Delta contactor |
-| %Q0.3 | Timer_Output | Timer Output lamp |
 
 ### App ↔ PLC Data (DB[0])
 | Tag | Type | Direction | Description |
@@ -155,7 +154,7 @@ sequenceDiagram
 ![App](Screenshots/wpf_app.png)
 
 ### Demo
-![Demo](Screenshots/demo.gif)
+![Demo](Screenshots/demo.mp4)
 
 ---
 
