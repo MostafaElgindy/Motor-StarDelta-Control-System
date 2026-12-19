@@ -1,0 +1,50 @@
+﻿<Window x:Class="PlcMonitorWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Star/Delta" Height="400" Width="520"
+        WindowStartupLocation="CenterScreen" FontSize="14">
+
+    <Window.Resources>
+        <!-- Red = OFF, Green = ON -->
+        <DataTemplate x:Key="Lamp">
+            <StackPanel Margin="10" HorizontalAlignment="Center">
+                <Ellipse Width="70" Height="70" Stroke="#333" StrokeThickness="2">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="Red"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOn}" Value="True">
+                                    <Setter Property="Fill" Value="LimeGreen"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <StackPanel Margin="16">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <Button x:Name="BtnCheck" Content="Check Connection" Width="150" Height="32" Click="BtnCheck_Click"/>
+            <TextBlock x:Name="LblStatus" Text="Not connected" Foreground="Firebrick"
+                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </StackPanel>
+
+        <UniformGrid Columns="2" Margin="0,0,0,16">
+            <Button x:Name="BtnStartMem" Height="45" Margin="0,0,6,0" Click="BtnStartMem_Click"
+                    Content="{Binding StartMemText}"/>
+            <Button x:Name="BtnStopMem" Height="45" Margin="6,0,0,0" Click="BtnStopMem_Click"
+                    Content="{Binding StopMemText}"/>
+        </UniformGrid>
+
+        <ItemsControl ItemsSource="{Binding Lamps}" ItemTemplate="{StaticResource Lamp}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </StackPanel>
+</Window>
