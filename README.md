@@ -154,7 +154,7 @@ sequenceDiagram
 ![App](Screenshots/wpf_app.png)
 
 ### Demo
-![Demo](Screenshots/demo.mp4)
+![Demo](Screenshots/demo.gif)
 
 ---
 
