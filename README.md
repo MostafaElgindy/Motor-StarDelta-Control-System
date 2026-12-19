@@ -57,8 +57,6 @@ flowchart LR
 |---------|-----|-------------|
 | %I0.0 | Start_PB | Start push button (NO) |
 | %I0.1 | Stop_PB | Stop push button (NC) |
-| %I0.2 | E_Stop | Emergency stop (NC) |
-| %I0.3 | Overload | Thermal overload relay (NC) |
 
 ### Outputs
 | Address | Tag | Description |
