@@ -95,9 +95,6 @@ stateDiagram-v2
     Star --> Delta: Timer done (10s)
     Star --> Idle: Stop
     Delta --> Idle: Stop
-    Star --> Fault: E-Stop / Overload
-    Delta --> Fault: E-Stop / Overload
-    Fault --> Idle: Reset
 
     Idle : All outputs OFF
     Star : K_Main + K_Star ON
