@@ -48,9 +48,9 @@ public class MainViewModel : INotifyPropertyChanged
 
 public partial class MainWindow : Window
 {
-    // ====== غيّر الـ IP والـ CPU من هنا ======
+   
     const string PlcIp = "192.168.0.20";
-    const CpuType Cpu = CpuType.S71500;     // أو CpuType.S71500
+    const CpuType Cpu = CpuType.S71500;    
     // =========================================
 
     readonly MainViewModel vm = new();
